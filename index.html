@@ -1,0 +1,2294 @@
+Birthday-Website/
+│── index.html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<!-- Fireworks Container -->
+<div id="fireworks"></div>
+
+<!-- Final Surprise Button -->
+<section class="surprise">
+
+    <button id="finalBtn">
+        ✨ Final Surprise ✨
+    </button>
+
+</section>
+<body>
+
+    <!-- Floating Balloons -->
+    <div id="balloons"></div>
+
+    <!-- Background Hearts -->
+    <div id="hearts"></div>
+
+    <!-- Music -->
+    <!-- Music Player -->
+
+<div class="music-player">
+
+    <div class="song-info">
+        🎵 Birthday Song
+    </div>
+
+    <button id="playMusic">
+        ▶️ Play
+    </button>
+
+    <input 
+    type="range" 
+    id="volume"
+    min="0"
+    max="1"
+    step="0.1"
+    value="0.5">
+
+</div>
+
+
+<audio id="music" loop>
+
+    <source src="music/birthday.mp3" type="audio/mp3">
+
+</audio>
+
+    <!-- Welcome Screen -->
+    <section class="welcome">
+
+        <h1>
+            🎉 Happy Birthday
+            <span id="mishal">My Dear ❤️</span>
+        </h1>
+
+        <p class="typing">
+            Wishing you endless happiness, love and success.
+        </p>
+
+        <button id="startBtn">
+            Open Surprise 🎁
+        </button>
+
+    </section>
+
+    <!-- Main Content -->
+    <section class="main hidden">
+
+        <!-- Cake -->
+        <div class="cake-section">
+
+            <div class="cake">
+
+    <div class="candles">
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+    </div>
+
+    <div class="layer top"></div>
+    <div class="layer middle"></div>
+    <div class="layer bottom"></div>
+
+</div>
+
+<button id="musicBtn">
+    🔊 Music
+</button>
+            <button id="blowBtn">
+                Blow Candles 🕯️
+            </button>
+
+        </div>
+
+        <!-- Wishes -->
+        <section class="wishes">
+
+            <h2>Special Wishes 💖</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    🌹
+                    <h3>Stay Happy</h3>
+                    <p>May every dream come true.</p>
+                </div>
+
+                <div class="card">
+                    🎂
+                    <h3>Enjoy Your Day</h3>
+                    <p>Smile, laugh and celebrate.</p>
+                </div>
+
+                <div class="card">
+                    ❤️
+                    <h3>Lots of Love</h3>
+                    <p>You deserve the best.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Gift Boxes -->
+
+        <section class="gifts">
+
+            <h2>Open Your Gifts 🎁</h2>
+
+            <div class="gift-container">
+
+                <div class="gift" data-message="You are Amazing ❤️">
+                    🎁
+                </div>
+
+                <div class="gift" data-message="May Allah Bless You 🤲">
+                    🎁
+                </div>
+
+                <div class="gift" data-message="Smile Forever 😊">
+                    🎁
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Gallery -->
+
+        <section class="gallery">
+
+    <h2>Beautiful Memories 📸</h2>
+
+    <div class="slider">
+
+        <img id="slideImage" src="images/photo1.jpg">
+
+    </div>
+
+</section>
+
+
+<!-- Video Surprise -->
+
+<section class="video-section">
+
+    <button id="videoBtn">
+        🎥 Open Video Surprise
+    </button>
+
+</section>
+
+
+<!-- Video Popup -->
+
+<div id="videoPopup" class="popup">
+
+    <div class="popup-box">
+
+        <span id="closeVideo">&times;</span>
+
+        <video width="300" controls>
+
+            <source src="videos/surprise.mp4" type="video/mp4">
+
+        </video>
+
+    </div>
+
+</div>
+
+        <!-- Final Message -->
+
+        <section class="final">
+
+    <div class="galaxy"></div>
+
+    <h1 id="finalText">
+        🎆 Happy Birthday Again ❤️
+    </h1>
+
+    <p>
+        May Allah bless you with health, happiness and endless success.
+    </p>
+
+    <button id="celebrateBtn">
+        🎉 Celebrate Now
+    </button>
+
+</section>
+    </section>
+
+    <!-- Popup -->
+
+    <div id="popup" class="popup">
+
+        <div class="popup-box">
+
+            <span id="close">&times;</span>
+
+            <h2 id="popupText"></h2>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+<div id="cursorSpark"></div>
+
+</body>
+
+</html>
+│── style.css
+/* ===========================
+   Google Font
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4,#fbc2eb);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* ===========================
+   Welcome Screen
+=========================== */
+
+.welcome{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    padding:20px;
+}
+
+.welcome h1{
+    font-size:65px;
+    text-shadow:0 0 20px white;
+    animation:zoom 2s infinite alternate;
+}
+<div class="countdown">
+
+    <h2>Birthday Countdown 🎂</h2>
+
+    <h1 id="timer">
+        Loading...
+    </h1>
+
+</div>
+
+#name{
+    display:block;
+    color:yellow;
+}
+
+.typing{
+    margin-top:20px;
+    font-size:22px;
+    width:80%;
+    max-width:700px;
+    line-height:35px;
+}
+
+button{
+
+    margin-top:30px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#ff0066;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    transition:.4s;
+}
+
+button:hover{
+
+    transform:scale(1.1);
+
+    background:#ff3399;
+
+}
+
+/* ===========================
+   Main
+=========================== */
+
+.hidden{
+
+    display:none;
+
+}
+
+.main{
+
+    padding:40px;
+
+}
+
+/* ===========================
+   Cake
+=========================== */
+
+.cake-section{
+
+    text-align:center;
+
+    margin-top:50px;
+
+}
+
+.cake{
+
+    width:320px;
+
+    animation:float 3s infinite;
+
+    filter:drop-shadow(0 0 20px white);
+
+}
+
+#blowBtn{
+
+    display:block;
+
+    margin:25px auto;
+
+}
+
+/* ===========================
+   Wishes
+=========================== */
+
+.wishes{
+
+    margin-top:100px;
+
+}
+
+.wishes h2{
+
+    text-align:center;
+
+    font-size:45px;
+
+    margin-bottom:40px;
+
+}
+
+.cards{
+
+    display:flex;
+
+    gap:30px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+}
+
+.card{
+
+    width:280px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(10px);
+
+    text-align:center;
+
+    transition:.5s;
+
+    font-size:25px;
+
+}
+
+.card h3{
+
+    margin:15px 0;
+
+}
+
+.card:hover{
+
+    transform:translateY(-15px);
+
+    background:white;
+
+    color:#ff0066;
+
+}
+
+/* ===========================
+   Gifts
+=========================== */
+
+.gifts{
+
+    margin-top:120px;
+
+    text-align:center;
+
+}
+
+.gift-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:40px;
+
+    flex-wrap:wrap;
+
+    margin-top:40px;
+
+}
+
+.gift{
+
+    width:120px;
+
+    height:120px;
+
+    background:#ff0066;
+
+    border-radius:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:60px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+}
+
+.gift:hover{
+
+    transform:rotate(-10deg) scale(1.15);
+
+}
+
+/* ===========================
+   Gallery
+=========================== */
+
+.gallery{
+
+    margin-top:120px;
+
+    text-align:center;
+
+}
+
+.photos{
+
+    display:flex;
+
+    gap:30px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    margin-top:30px;
+
+}
+
+.photos img{
+
+    width:300px;
+
+    border-radius:20px;
+
+    transition:.4s;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+
+}
+
+.photos img:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* ===========================
+   Final
+=========================== */
+
+.final{
+
+    margin-top:150px;
+
+    text-align:center;
+
+    padding-bottom:100px;
+
+}
+
+.final h1{
+
+    font-size:60px;
+
+}
+
+.final p{
+
+    margin-top:20px;
+
+    font-size:24px;
+
+}
+
+/* ===========================
+   Popup
+=========================== */
+
+.popup{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.7);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+}
+
+.popup-box{
+
+    width:350px;
+
+    background:white;
+
+    color:#ff0066;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    position:relative;
+
+    animation:popup .5s;
+
+}
+
+#close{
+
+    position:absolute;
+
+    top:10px;
+
+    right:20px;
+
+    cursor:pointer;
+
+    font-size:30px;
+
+}
+
+/* ===========================
+   Floating Balloons
+=========================== */
+
+.balloon{
+
+    position:fixed;
+
+    bottom:-150px;
+
+    width:60px;
+
+    height:80px;
+
+    border-radius:50%;
+
+    animation:fly linear infinite;
+
+}
+
+.balloon::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:2px;
+
+    height:70px;
+
+    background:white;
+
+    left:50%;
+
+    top:80px;
+
+}
+
+/* ===========================
+   Hearts
+=========================== */
+
+.heart{
+
+    position:fixed;
+
+    color:red;
+
+    font-size:25px;
+
+    animation:heart 6s linear infinite;
+
+}
+
+/* ===========================
+   Animations
+=========================== */
+
+@keyframes fly{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-130vh);
+
+    }
+
+}
+
+@keyframes heart{
+
+    from{
+
+        transform:translateY(0) rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-120vh) rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-20px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes zoom{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+@keyframes popup{
+
+    from{
+
+        transform:scale(.5);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:768px){
+
+.welcome h1{
+
+font-size:40px;
+
+}
+
+.cake{
+
+width:220px;
+
+}
+
+.final h1{
+
+font-size:35px;
+
+}
+
+.typing{
+
+font-size:18px;
+
+}
+
+.photos img{
+
+width:90%;
+
+}
+
+.card{
+
+width:90%;
+
+}
+
+}
+/* ===========================
+   Premium Cake
+=========================== */
+
+.cake{
+
+    position:relative;
+
+    width:260px;
+
+    height:260px;
+
+    margin:auto;
+
+}
+
+.layer{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-radius:15px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+}
+
+.top{
+
+    width:140px;
+
+    height:45px;
+
+    top:120px;
+
+    background:#ff99cc;
+
+}
+
+.middle{
+
+    width:180px;
+
+    height:55px;
+
+    top:165px;
+
+    background:#ff66a3;
+
+}
+
+.bottom{
+
+    width:220px;
+
+    height:65px;
+
+    top:220px;
+
+    background:#ff3385;
+
+}
+
+.candles{
+
+    position:absolute;
+
+    width:100%;
+
+    top:45px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:35px;
+
+}
+
+.candle{
+
+    width:12px;
+
+    height:60px;
+
+    background:white;
+
+    border-radius:10px;
+
+    position:relative;
+
+}
+
+.flame{
+
+    position:absolute;
+
+    top:-18px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:15px;
+
+    height:20px;
+
+    background:orange;
+
+    border-radius:50%;
+
+    animation:flicker .4s infinite alternate;
+
+    box-shadow:0 0 15px yellow;
+
+}
+
+@keyframes flicker{
+
+    from{
+
+        transform:translateX(-50%) scale(1);
+
+    }
+
+    to{
+
+        transform:translateX(-50%) scale(.8);
+
+    }
+
+}
+
+/* Music Button */
+
+#musicBtn{
+
+    margin-top:20px;
+
+    background:#2196f3;
+
+}
+
+/* Stars */
+
+.star{
+
+    position:fixed;
+
+    width:3px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+    from{
+
+        opacity:.2;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+/* ===========================
+   Gift Opening Animation
+=========================== */
+
+.gift.open{
+
+    animation:openGift .8s forwards;
+
+}
+
+@keyframes openGift{
+
+    0%{
+        transform:rotate(0) scale(1);
+    }
+
+    50%{
+        transform:rotate(20deg) scale(1.3);
+    }
+
+    100%{
+        transform:rotate(0) scale(.8);
+        opacity:.3;
+    }
+
+}
+
+
+/* ===========================
+   Fireworks
+=========================== */
+
+.firework{
+
+    position:fixed;
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+    0 0 20px white,
+    0 0 40px yellow;
+
+    animation:explode 1s forwards;
+
+}
+
+
+@keyframes explode{
+
+    from{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:scale(15);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* ===========================
+   Rose Petals
+=========================== */
+
+.petal{
+
+    position:fixed;
+
+    top:-50px;
+
+    font-size:30px;
+
+    animation:fall 7s linear infinite;
+
+}
+
+
+@keyframes fall{
+
+    to{
+
+        transform:
+        translateY(110vh)
+        rotate(360deg);
+
+    }
+
+}
+
+
+/* ===========================
+ Final Surprise
+=========================== */
+
+.surprise{
+
+    text-align:center;
+
+    margin:80px;
+
+}
+
+
+#finalBtn{
+
+    background:linear-gradient(
+    45deg,
+    #ff0066,
+    #ffcc00
+    );
+
+    box-shadow:0 0 30px pink;
+
+}
+/* ===========================
+   Photo Slider
+=========================== */
+
+
+.slider{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:40px;
+
+}
+
+
+.slider img{
+
+    width:350px;
+
+    height:350px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 30px white;
+
+    animation:imageGlow 3s infinite alternate;
+
+}
+
+
+
+@keyframes imageGlow{
+
+    from{
+
+        box-shadow:0 0 20px white;
+
+    }
+
+    to{
+
+        box-shadow:0 0 50px #ff00cc;
+
+    }
+
+}
+
+
+/* Video Button */
+
+.video-section{
+
+    text-align:center;
+
+    margin-top:80px;
+
+}
+
+
+
+/* Name Glow */
+
+#name{
+
+    animation:nameGlow 2s infinite alternate;
+
+}
+
+
+@keyframes nameGlow{
+
+    from{
+
+        text-shadow:
+        0 0 10px yellow;
+
+    }
+
+    to{
+
+        text-shadow:
+        0 0 40px white,
+        0 0 60px pink;
+
+    }
+
+}
+/* ===========================
+   Galaxy Background
+=========================== */
+
+.final{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.galaxy{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    top:0;
+
+    left:0;
+
+    background:
+    radial-gradient(circle,
+    #ffffff33 2px,
+    transparent 3px);
+
+    background-size:40px 40px;
+
+    animation:moveStars 20s linear infinite;
+
+    z-index:-1;
+
+}
+
+
+@keyframes moveStars{
+
+    from{
+
+        background-position:0 0;
+
+    }
+
+    to{
+
+        background-position:500px 500px;
+
+    }
+
+}
+
+
+
+/* Final Text Glow */
+
+#finalText{
+
+    animation:finalGlow 2s infinite alternate;
+
+}
+
+
+@keyframes finalGlow{
+
+    from{
+
+        color:white;
+
+        text-shadow:
+        0 0 10px pink;
+
+    }
+
+    to{
+
+        color:#ffff00;
+
+        text-shadow:
+        0 0 40px red,
+        0 0 80px pink;
+
+    }
+
+}
+
+
+
+/* Celebrate Button */
+
+#celebrateBtn{
+
+    background:
+    linear-gradient(45deg,
+    #ff0066,
+    #9b5de5);
+
+    box-shadow:
+    0 0 30px #ff00ff;
+
+}
+/* ===========================
+   Smooth Scroll
+=========================== */
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+
+/* ===========================
+   Countdown
+=========================== */
+
+.countdown{
+
+margin-top:40px;
+
+text-align:center;
+
+}
+
+
+#timer{
+
+font-size:35px;
+
+color:#fff;
+
+text-shadow:
+0 0 20px pink;
+
+}
+
+
+
+/* ===========================
+   Cursor Spark
+=========================== */
+
+.spark{
+
+position:fixed;
+
+width:8px;
+
+height:8px;
+
+background:#fff;
+
+border-radius:50%;
+
+pointer-events:none;
+
+animation:spark .8s linear forwards;
+
+z-index:99999;
+
+}
+
+
+@keyframes spark{
+
+
+to{
+
+transform:
+translateY(-40px)
+scale(0);
+
+opacity:0;
+
+}
+
+
+}
+
+
+
+/* ===========================
+   Mobile Fix
+=========================== */
+
+
+@media(max-width:600px){
+
+
+.welcome h1{
+
+font-size:32px;
+
+}
+
+
+.main{
+
+padding:20px;
+
+}
+
+
+.final p{
+
+font-size:17px;
+
+}
+
+
+.gift{
+
+width:90px;
+
+height:90px;
+
+font-size:45px;
+
+}
+
+
+}
+/* ===========================
+   Music Player
+=========================== */
+
+
+.music-player{
+
+    position:fixed;
+
+    bottom:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:330px;
+
+    padding:15px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-around;
+
+    gap:10px;
+
+    box-shadow:
+    0 0 30px rgba(255,255,255,.5);
+
+    z-index:9999;
+
+}
+
+
+.song-info{
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+
+#playMusic{
+
+    margin:0;
+
+    padding:8px 15px;
+
+    font-size:14px;
+
+    background:#ff0066;
+
+}
+
+
+#volume{
+
+    width:80px;
+
+    cursor:pointer;
+
+}
+
+
+
+@media(max-width:600px){
+
+.music-player{
+
+    width:90%;
+
+}
+
+}
+
+│── script.js// ===============================
+// Elements
+// ===============================
+
+const startBtn = document.getElementById("startBtn");
+const welcome = document.querySelector(".welcome");
+const main = document.querySelector(".main");
+const music = document.getElementById("music");
+
+const blowBtn = document.getElementById("blowBtn");
+
+const popup = document.getElementById("popup");
+const popupText = document.getElementById("popupText");
+const closeBtn = document.getElementById("close");
+
+const balloons = document.getElementById("balloons");
+const hearts = document.getElementById("hearts");
+
+const gifts = document.querySelectorAll(".gift");
+
+// ===============================
+// Start Surprise
+// ===============================
+
+startBtn.addEventListener("click", () => {
+
+    welcome.style.display = "none";
+    main.classList.remove("hidden");
+
+    music.play().catch(() => {});
+
+    createBalloons();
+    createHearts();
+
+});
+
+// ===============================
+// Gift Popup
+// ===============================
+
+gifts.forEach(gift => {
+
+    gift.addEventListener("click", () => {
+
+        popup.style.display = "flex";
+
+        popupText.innerHTML = gift.dataset.message;
+
+    });
+
+});
+
+// ===============================
+// Close Popup
+// ===============================
+
+closeBtn.onclick = () => {
+
+    popup.style.display = "none";
+
+};
+
+window.onclick = (e) => {
+
+    if (e.target == popup) {
+
+        popup.style.display = "none";
+
+    }
+
+};
+
+// ===============================
+// Balloons
+// ===============================
+
+function createBalloons() {
+
+    setInterval(() => {
+
+        const balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+
+        balloon.style.left = Math.random() * 100 + "%";
+
+        balloon.style.background = randomColor();
+
+        balloon.style.animationDuration =
+            (6 + Math.random() * 5) + "s";
+
+        balloons.appendChild(balloon);
+
+        setTimeout(() => {
+
+            balloon.remove();
+
+        }, 12000);
+
+    }, 500);
+
+}
+
+// ===============================
+// Hearts
+// ===============================
+
+function createHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = "❤";
+
+        heart.style.left = Math.random() * 100 + "%";
+
+        heart.style.bottom = "-50px";
+
+        heart.style.fontSize =
+            (20 + Math.random() * 25) + "px";
+
+        hearts.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 6000);
+
+    }, 400);
+
+}
+
+// ===============================
+// Blow Candles
+// ===============================
+
+blowBtn.addEventListener("click", () => {
+
+    // Flames off
+    document.querySelectorAll(".flame").forEach(flame => {
+
+        flame.style.display = "none";
+
+    });
+
+    // Change Button Text
+    blowBtn.innerHTML = "🎉 Wish Completed";
+
+    // Confetti
+    launchConfetti();
+
+    // Birthday Message
+    setTimeout(() => {
+
+        alert("🎂 Happy Birthday ❤️\n\nMay Allah Bless You Always!");
+
+    }, 800);
+
+});
+});
+
+// ===============================
+// Confetti
+// ===============================
+
+function launchConfetti() {
+
+    for (let i = 0; i < 200; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.style.position = "fixed";
+
+        piece.style.width = "10px";
+
+        piece.style.height = "10px";
+
+        piece.style.background = randomColor();
+
+        piece.style.left = Math.random() * 100 + "%";
+
+        piece.style.top = "-20px";
+
+        piece.style.opacity = "1";
+
+        piece.style.zIndex = "9999";
+
+        piece.style.borderRadius =
+            Math.random() > 0.5 ? "50%" : "0";
+
+        piece.style.transition =
+            "transform 4s linear, opacity 4s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+
+            piece.style.transform =
+                "translateY(120vh) rotate(720deg)";
+
+            piece.style.opacity = "0";
+
+        }, 50);
+
+        setTimeout(() => {
+
+            piece.remove();
+
+        }, 4200);
+
+    }
+
+}
+
+// ===============================
+// Random Color
+// ===============================
+
+function randomColor() {
+
+    const colors = [
+
+        "#ff4d6d",
+        "#ffd60a",
+        "#00bbf9",
+        "#06d6a0",
+        "#ff85a1",
+        "#9b5de5",
+        "#f15bb5",
+        "#ffffff"
+
+    ];
+
+    return colors[Math.floor(Math.random() * colors.length)];
+
+}
+
+// ===============================
+// Typing Effect
+// ===============================
+
+const typing = document.querySelector(".typing");
+
+const message =
+"Wishing you a day filled with love, laughter, happiness and beautiful memories. Happy Birthday ❤️";
+
+typing.innerHTML = "";
+
+let index = 0;
+
+function typeWriter() {
+
+    if (index < message.length) {
+
+        typing.innerHTML += message.charAt(index);
+
+        index++;
+
+        setTimeout(typeWriter, 45);
+
+    }
+
+}
+
+typeWriter();
+// ===============================
+// Music Button
+// ===============================
+
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", () => {
+
+    if (music.paused) {
+
+        music.play();
+        musicBtn.innerHTML = "🔊 Music On";
+
+    } else {
+
+        music.pause();
+        musicBtn.innerHTML = "🔈 Music Off";
+
+    }
+
+});
+
+// ===============================
+// Stars Background
+// ===============================
+
+for (let i = 0; i < 120; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(star);
+
+}
+// ===============================
+// Gift Opening
+// ===============================
+
+gifts.forEach(gift => {
+
+    gift.addEventListener("click",()=>{
+
+        gift.classList.add("open");
+
+    });
+
+});
+
+
+// ===============================
+// Fireworks
+// ===============================
+
+function fireworks(){
+
+    for(let i=0;i<20;i++){
+
+        let fire=document.createElement("div");
+
+        fire.className="firework";
+
+        fire.style.left=Math.random()*100+"%";
+
+        fire.style.top=Math.random()*70+"%";
+
+        fire.style.background=randomColor();
+
+        document.body.appendChild(fire);
+
+
+        setTimeout(()=>{
+
+            fire.remove();
+
+        },1000);
+
+    }
+
+}
+
+
+// ===============================
+// Rose Petals
+// ===============================
+
+setInterval(()=>{
+
+    let petal=document.createElement("div");
+
+    petal.className="petal";
+
+    petal.innerHTML="🌹";
+
+    petal.style.left=Math.random()*100+"%";
+
+    document.body.appendChild(petal);
+
+
+    setTimeout(()=>{
+
+        petal.remove();
+
+    },7000);
+
+
+},800);
+
+
+
+// ===============================
+// Final Surprise
+// ===============================
+
+const finalBtn=document.getElementById("finalBtn");
+
+
+finalBtn.addEventListener("click",()=>{
+
+
+    fireworks();
+
+
+    launchConfetti();
+
+
+    finalBtn.innerHTML=
+    "🎉 Happy Birthday My Dear ❤️";
+
+
+});
+// ===============================
+// Automatic Photo Slider
+// ===============================
+
+
+const images=[
+
+"images/photo1.jpg",
+
+"images/photo2.jpg"
+
+];
+
+
+let imageIndex=0;
+
+
+setInterval(()=>{
+
+
+imageIndex++;
+
+
+if(imageIndex >= images.length){
+
+imageIndex=0;
+
+}
+
+
+document.getElementById("slideImage").src =
+images[imageIndex];
+
+
+},3000);
+
+
+
+
+
+// ===============================
+// Video Surprise Popup
+// ===============================
+
+
+const videoBtn =
+document.getElementById("videoBtn");
+
+
+const videoPopup =
+document.getElementById("videoPopup");
+
+
+const closeVideo =
+document.getElementById("closeVideo");
+
+
+
+videoBtn.addEventListener("click",()=>{
+
+videoPopup.style.display="flex";
+
+});
+
+
+
+closeVideo.addEventListener("click",()=>{
+
+videoPopup.style.display="none";
+
+});
+
+
+
+window.addEventListener("click",(e)=>{
+
+if(e.target == videoPopup){
+
+videoPopup.style.display="none";
+
+}
+
+});
+// ===============================
+// Final Celebration
+// ===============================
+
+
+const celebrateBtn =
+document.getElementById("celebrateBtn");
+
+
+celebrateBtn.addEventListener("click",()=>{
+
+
+    fireworks();
+
+    launchConfetti();
+
+
+    document.body.style.animation =
+    "celebrate .5s infinite";
+
+
+    celebrateBtn.innerHTML =
+    "🎂 Birthday Celebration Started ❤️";
+
+
+});
+
+
+// ===============================
+// Screen Flash Effect
+// ===============================
+
+
+let style=document.createElement("style");
+
+
+style.innerHTML=`
+
+@keyframes celebrate{
+
+0%{
+filter:brightness(1);
+}
+
+50%{
+filter:brightness(1.4);
+}
+
+100%{
+filter:brightness(1);
+}
+
+}
+
+`;
+
+
+document.head.appendChild(style);
+// ===============================
+// Birthday Countdown
+// ===============================
+
+
+const birthdayDate =
+new Date("December 25, 2026 00:00:00").getTime();
+
+
+setInterval(()=>{
+
+
+let now =
+new Date().getTime();
+
+
+let distance =
+birthdayDate - now;
+
+
+let days =
+Math.floor(distance/(1000*60*60*24));
+
+
+let hours =
+Math.floor(
+(distance%(1000*60*60*24))
+/(1000*60*60)
+);
+
+
+let minutes =
+Math.floor(
+(distance%(1000*60*60))
+/(1000*60)
+);
+
+
+let seconds =
+Math.floor(
+(distance%(1000*60))
+/1000
+);
+
+
+
+document.getElementById("timer")
+.innerHTML =
+
+days+" Days "+
+hours+" Hours "+
+minutes+" Minutes "+
+seconds+" Seconds";
+
+
+},1000);
+
+
+
+
+// ===============================
+// Cursor Spark Effect
+// ===============================
+
+
+document.addEventListener(
+"mousemove",
+(e)=>{
+
+
+let spark =
+document.createElement("div");
+
+
+spark.className="spark";
+
+
+spark.style.left =
+e.clientX+"px";
+
+
+spark.style.top =
+e.clientY+"px";
+
+
+spark.style.background =
+randomColor();
+
+
+document.body.appendChild(spark);
+
+
+
+setTimeout(()=>{
+
+
+spark.remove();
+
+
+},800);
+
+
+
+});
+
+
+
+
+// ===============================
+// Prevent Empty Images Error
+// ===============================
+
+
+document.querySelectorAll("img")
+.forEach(img=>{
+
+
+img.onerror=()=>{
+
+
+img.style.display="none";
+
+
+};
+
+
+});
+// ===============================
+// Custom Music Player
+// ===============================
+
+
+const playMusic =
+document.getElementById("playMusic");
+
+
+const volume =
+document.getElementById("volume");
+
+
+
+playMusic.addEventListener("click",()=>{
+
+
+    if(music.paused){
+
+
+        music.play();
+
+        playMusic.innerHTML="⏸ Pause";
+
+
+    }else{
+
+
+        music.pause();
+
+        playMusic.innerHTML="▶️ Play";
+
+
+    }
+
+
+});
+
+
+
+// Volume Control
+
+volume.addEventListener("input",()=>{
+
+
+    music.volume =
+    volume.value;
+
+
+});
+
+
+│── music/
+│     └── birthday.mp3
+│── images/
+│     ├── photo1.jpg
+│     ├── photo2.jpg
+│     └── cake.png
